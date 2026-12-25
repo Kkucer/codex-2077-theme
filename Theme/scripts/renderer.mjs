@@ -1,6 +1,9 @@
+import {installActivityLabels} from './activity-labels.mjs';
+
 export const removeExpression = `(()=>{
   const style=document.getElementById('deep-dive-community-addon'),state=window.__deepDiveCommunityAddon;
   if(!style&&!state)return {removed:false,baseThemeUnchanged:true};
+  state?.restoreLabels?.();
   style?.remove();
   if(state?.quotaRuntime&&window.__codexQuotaRAM===state.quotaRuntime){state.quotaRuntime.dispose();delete window.__codexQuotaRAM;document.querySelectorAll('.codex-quota-ram').forEach(e=>e.remove());}
   if(state?.ownsBaseMarker&&document.documentElement.dataset.heigeCodexSkin==='deep-dive-protocol'){
@@ -9,11 +12,11 @@ export const removeExpression = `(()=>{
   }
   delete window.__deepDiveCommunityAddon;return {removed:true,baseThemeUnchanged:true};
 })()`;
-export const applyExpression = (css,runtime,sha) => `(()=>{
+export const applyExpression = (css,runtime,sha,style='deep-dive') => `(()=>{
   const root=document.documentElement;
   const previousBase=root.dataset.heigeCodexSkin;
   if(previousBase&&previousBase!=='deep-dive-protocol')throw Error('Another skin is active. Remove it first, then apply Deep Dive Protocol.');
-  const nodes=[...document.querySelectorAll('.app-shell-left-panel button,[data-composer-dark][class*="ComposerLayoutRoot"] button')];
+  const nodes=[...document.querySelectorAll('.app-shell-left-panel button,:is([data-composer-dark],[data-composer-layout])[class*="ComposerLayoutRoot"] button')];
   if(!nodes.length)throw Error('Native controls not found; renderer compatibility check required.');
   const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const before=nodes.map(rect);
   let el=document.getElementById('deep-dive-community-addon');const prior=el?.textContent,priorState=window.__deepDiveCommunityAddon,priorQuota=window.__codexQuotaRAM;
@@ -26,7 +29,9 @@ export const applyExpression = (css,runtime,sha) => `(()=>{
     if(maxDelta>.5)throw Error('Control layout changed; reverted addon.');
     let quotaRuntime=priorState?.quotaRuntime??null;
     if(!priorQuota){const installed=${runtime.trim()};quotaRuntime=window.__codexQuotaRAM;if(!quotaRuntime)throw Error('Quota installation failed');}
-    window.__deepDiveCommunityAddon={quotaRuntime,sha:${JSON.stringify(sha)},ownsBaseMarker:priorState?.ownsBaseMarker??previousBase!=='deep-dive-protocol',previousBase:priorState?priorState.previousBase:previousBase};
+    const restoreLabels=${style==='afterglow'?`priorState?.restoreLabels ?? (${installActivityLabels})()`:'null'};
+    if(!restoreLabels)priorState?.restoreLabels?.();
+    window.__deepDiveCommunityAddon={quotaRuntime,restoreLabels,sha:${JSON.stringify(sha)},ownsBaseMarker:priorState?.ownsBaseMarker??previousBase!=='deep-dive-protocol',previousBase:priorState?priorState.previousBase:previousBase};
     return {installed:true,maxDelta,quotaVersion:window.__codexQuotaRAM?.version??null,quotaOwnership:quotaRuntime===window.__codexQuotaRAM?'addon':'shared',sha:${JSON.stringify(sha)}};
   }catch(error){
     if(previousBase===undefined)delete root.dataset.heigeCodexSkin;else root.dataset.heigeCodexSkin=previousBase;

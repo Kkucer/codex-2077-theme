@@ -4,3 +4,5 @@
 # These files form an exact-byte integrity pair; do not rewrite line endings.
 Theme/theme/deep-dive.css -text
 Theme/theme/deep-dive.css.sha256 -text
+Theme/theme/afterglow.css -text
+Theme/theme/afterglow.css.sha256 -text

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="shell" x2="0.25" y2="1">
+      <stop stop-color="#481b28"/>
+      <stop offset="1" stop-color="#100d12"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0.3" y2="1">
+      <stop stop-color="#ffaea2"/>
+      <stop offset="1" stop-color="#ff4849"/>
+    </linearGradient>
+  </defs>
+  <rect x="90" y="90" width="844" height="844" rx="190" fill="url(#shell)" stroke="#803343" stroke-width="6"/>
+  <circle cx="512" cy="512" r="345" fill="none" stroke="#bd4750" stroke-width="11" stroke-dasharray="430 42 20 50"/>
+  <path fill="url(#beam)" d="M227 661 462 295h69L307 661ZM352 661 570 320l218 341h-86L570 454 432 661Z"/>
+  <path fill="#66e6ed" d="m520 661 50-80 54 80Z"/>
+</svg>

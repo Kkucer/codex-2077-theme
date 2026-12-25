@@ -5,20 +5,24 @@ import vm from 'node:vm';
 import {applyExpression,removeExpression} from './renderer.mjs';
 
 const action=process.argv[2]??'status';
-if(!['apply','status','remove','check'].includes(action))throw Error('Usage: node scripts/theme.mjs apply|status|remove|check [--port=9341]');
+if(!['apply','status','remove','check'].includes(action))throw Error('Usage: node scripts/theme.mjs apply|status|remove|check [--style=deep-dive|afterglow] [--port=9341]');
+const styles=process.argv.slice(3).filter(v=>v.startsWith('--style='));
+const style=styles[0]?.slice(8)??'deep-dive';
+if(styles.length>1||!['deep-dive','afterglow'].includes(style))throw Error('Invalid theme style');
 const portArg=process.argv.slice(3).find(v=>v.startsWith('--port='));
 const port=Number(portArg?.slice(7)??9341);
 if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid port');
 const needsAssets=action==='apply'||action==='check';
-const css=needsAssets?await readFile(new URL('../theme/deep-dive.css',import.meta.url),'utf8'):'';
+const css=needsAssets?await readFile(new URL(`../theme/${style}.css`,import.meta.url),'utf8'):'';
 const runtime=needsAssets?await readFile(new URL('../runtime/quota-ram.js',import.meta.url),'utf8'):'';
 const sha=createHash('sha256').update(css).digest('hex');
-const expected=needsAssets?(await readFile(new URL('../theme/deep-dive.css.sha256',import.meta.url),'utf8')).trim():sha;
+const expected=needsAssets?(await readFile(new URL(`../theme/${style}.css.sha256`,import.meta.url),'utf8')).trim():sha;
 if(sha!==expected)throw Error('Theme checksum mismatch; review edits and regenerate SHA-256 before applying.');
 if(needsAssets)new vm.Script(runtime);
 if(action==='check'){
   for(const text of [css,runtime])if(/sk-[a-zA-Z0-9]{15,}|gh[pousr]_[a-zA-Z0-9]{20,}|[CG]:\\(?:Users|gaoshuacodex)\\/i.test(text))throw Error('Potential private credential/path in distributable');
-  for(const selector of ['data-composer-dark','data-app-action-sidebar-thread-row','data-thread-user-message-navigation-tooltip-preview','data-response-annotation-target'])if(!css.includes(selector))throw Error('Missing '+selector);
+  const composer=style==='afterglow'?'data-composer-layout':'data-composer-dark';
+  for(const selector of [composer,'data-app-action-sidebar-thread-row','data-thread-user-message-navigation-tooltip-preview','data-response-annotation-target'])if(!css.includes(selector))throw Error('Missing '+selector);
   console.log(JSON.stringify({ok:true,sha,node:process.version}));process.exit(0);
 }
 const targets=await (await fetch(`http://127.0.0.1:${port}/json/list`,{signal:AbortSignal.timeout(5000)})).json();
@@ -34,9 +38,9 @@ ws.addEventListener('close',()=>{for(const p of pending.values()){clearTimeout(p
 const call=(method,params)=>new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP request timed out'));},10000);pending.set(n,{resolve,reject,timer});ws.send(JSON.stringify({id:n,method,params}));});
 try{
   let expression;
-  if(action==='status')expression=`(()=>({baseTheme:document.documentElement.dataset.heigeCodexSkin,installed:!!document.getElementById('deep-dive-community-addon'),quotaVersion:window.__codexQuotaRAM?.version??null}))()`;
+  if(action==='status')expression=`(()=>({baseTheme:document.documentElement.dataset.heigeCodexSkin,installed:!!document.getElementById('deep-dive-community-addon'),sha:window.__deepDiveCommunityAddon?.sha,quotaVersion:window.__codexQuotaRAM?.version??null}))()`;
   if(action==='remove')expression=removeExpression;
-  if(action==='apply')expression=applyExpression(css,runtime,sha);
+  if(action==='apply')expression=applyExpression(css,runtime,sha,style);
   const out=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
   if(out.exceptionDetails)throw Error(out.exceptionDetails.exception?.description??out.exceptionDetails.text);
   console.log(JSON.stringify(out.result.value,null,2));

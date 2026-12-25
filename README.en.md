@@ -2,11 +2,32 @@
 
 English · [中文](README.md)
 
-A Windows WPF control panel for a red-and-black, cyan-accented 2077-inspired Codex / ChatGPT desktop theme. Enable or remove the theme, inspect connection and application status, and switch the launcher between Chinese and English.
+An unofficial community theme for Codex / ChatGPT desktop. The Windows console defaults to Deep Dive. The macOS launcher uses a separate preset, **Afterglow**.
 
-This is an unofficial community project.
+## Afterglow for macOS
 
-## Download
+![Afterglow with a cyan active thread and an orbital watermark in the right margin](docs/afterglow.png)
+
+Preview rendered from synthetic data. Afterglow moves the watermark away from the reading column, highlights the current thread and composer focus in cyan, and gives file changes an opaque surface. It separates adjacent Chinese tool labels and restores them on removal.
+
+**Build locally** on macOS with Node.js 22+ at `/opt/homebrew/bin/node` or `/usr/local/bin/node`. Requires ChatGPT desktop with bundle ID `com.openai.codex`, tested on `26.1218.51550`. From the repository root:
+
+```sh
+node macOS/build.mjs
+open dist
+```
+
+1. Drag `dist/ChatGPT 2077.app` to the desktop. Replace the old bundle when upgrading.
+2. Save your work, quit ChatGPT with `⌘Q`, then open the launcher. It looks for a compatible `~/Desktop/ChatGPT.app` first, then `/Applications/ChatGPT.app`. Keep one main window open.
+3. Open the launcher again and choose **关闭主题** to remove the theme. The launcher UI is in Chinese. Use it each time you start ChatGPT. To close the debugging connection, quit ChatGPT and start the original app normally.
+
+The launcher checks the listener and process on `127.0.0.1:9341`. This local debugging interface can control the page; do not forward it. The build is ad hoc signed and bundles neither ChatGPT nor Node.js.
+
+**CLI**: run `node Theme/scripts/theme.mjs check --style=afterglow` offline. With the local theme connection active, use `apply --style=afterglow` or `apply --style=deep-dive` to switch and `remove` to turn it off. Omitting `--style` selects Deep Dive.
+
+## Windows download
+
+The Windows WPF console lets you enable or remove the theme, inspect application and connection status, and switch between Chinese and English.
 
 Download `Codex2077-v1.0.0-windows-x64.zip` from [Releases](https://github.com/beaver-fpv/codex-2077-theme/releases), extract the entire archive, and open `2077主题控制台.exe`. Keep the adjacent `Theme` directory.
 

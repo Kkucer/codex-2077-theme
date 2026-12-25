@@ -2,11 +2,32 @@
 
 [English](README.en.md) · 中文
 
-给 Windows 上的 Codex / ChatGPT 桌面应用换上红黑、青色点缀的 2077 风格，并用独立的图形控制台管理主题。
+给 Codex / ChatGPT 桌面应用换上 2077 风格。Windows 控制台默认使用 Deep Dive，macOS 启动器使用独立主题 **Afterglow · 余烬**。这是非官方社区项目。
 
-这是非官方社区项目。控制台是原生 WPF `.exe`，支持 **中文 / English 即时切换**，可以开启、关闭主题，查看连接、版本、状态和操作结果。
+## Afterglow · 余烬（macOS）
 
-## 下载和使用
+![余烬主题：青色选中态、右侧轨道水印、分行文件变更和红色输入框](docs/afterglow.png)
+
+上图由示例数据渲染。余烬把轨道水印移到阅读区右侧，用青色标记当前会话和输入焦点。文件变更使用不透明底色，中文工具摘要自动分隔。关闭主题时会恢复原来的显示。
+
+**本机构建**：需要 macOS、Node.js 22+（`/opt/homebrew/bin/node` 或 `/usr/local/bin/node`），以及应用标识为 `com.openai.codex` 的 ChatGPT 桌面版。已在 `26.1218.51550` 验证。在仓库根目录执行：
+
+```sh
+node macOS/build.mjs
+open dist
+```
+
+1. 把 `dist/ChatGPT 2077.app` 拖到桌面。升级时用 Finder 的「替换」，避免旧文件残留。
+2. 保存工作，按 `⌘Q` 退出 ChatGPT，再双击启动器。它优先打开 `~/Desktop/ChatGPT.app`，其次是 `/Applications/ChatGPT.app`。如果有多个主窗口，请仅保留一个。
+3. 再次双击启动器可选择「关闭主题」。主题仅对当前窗口生效；重启后请继续用启动器打开。若要同时关闭调试连接，请退出 ChatGPT 后从原应用图标启动。
+
+启动器仅使用本机 `127.0.0.1:9341` 调试连接，检查监听地址和所属进程。此接口可以控制应用页面，请勿对外转发。构建产物为本地签名，不包含 ChatGPT 或 Node.js。
+
+**命令行**：`node Theme/scripts/theme.mjs check --style=afterglow` 可离线校验。已建立本地主题连接时，使用 `apply --style=afterglow` 或 `apply --style=deep-dive` 切换，`remove` 关闭。省略 `--style` 仍使用 Deep Dive。
+
+## Windows 下载和使用
+
+Windows 控制台是原生 WPF `.exe`，支持 **中文 / English 即时切换**，可以开启、关闭主题，查看连接、版本、状态和操作结果。
 
 在 [Releases](https://github.com/beaver-fpv/codex-2077-theme/releases) 下载 `Codex2077-v1.0.0-windows-x64.zip`，完整解压后打开 `2077主题控制台.exe`。请保留旁边的 `Theme` 文件夹。
 

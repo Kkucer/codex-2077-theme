@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add the standalone Afterglow preset, reversible Chinese tool label separators and a macOS launcher with a local build script.
+- Add `--style=afterglow` to the theme CLI. Deep Dive remains the default. Status now reports the applied CSS checksum.
+
 ## 1.0.0 — 2026-11-07
 
 - Windows WPF theme controller with enable/disable, connection status, asset validation, and diagnostics.
