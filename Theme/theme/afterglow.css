@@ -171,11 +171,18 @@
     scrollbar-color: #75404c #141219;
   }
   [data-user-message-bubble] {
+    --color-text-user-message: var(--heige-text) !important;
+    color: var(--heige-text) !important;
     border-radius: 4px !important;
     background:
       linear-gradient(135deg, var(--heige-accent) 0 8px, transparent 8px) top left / 14px 14px no-repeat,
       linear-gradient(110deg, #401b25, #28161f) !important;
     box-shadow: inset 0 0 0 1px #873942 !important;
+  }
+  /* Replayed questions are plain text outside the rich-text answer. */
+  [data-user-message-bubble] [data-thread-reading-passage] {
+    color: #a5edf0 !important;
+    opacity: 1 !important;
   }
   [data-thread-user-message-navigation-tooltip-preview], [role="tooltip"] {
     color: var(--heige-text) !important;
