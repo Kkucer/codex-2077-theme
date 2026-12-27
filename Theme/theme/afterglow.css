@@ -213,6 +213,32 @@
     --agent-activity-summary-color: var(--heige-secondary) !important;
   }
 
+  /* The location and project controls sit outside ComposerLayoutRoot. */
+  [data-composer-utility-rail] {
+    --color-text: var(--heige-text);
+    --color-text-tertiary: #ebd7da;
+    background-color: var(--ag-panel) !important;
+    box-shadow: inset 0 0 0 1px var(--ag-line);
+  }
+  [data-composer-rail][data-composer-rail-placement="above"]:has(> [data-composer-utility-rail]:first-child),
+  [data-composer-utility-rail][data-composer-rail-placement="above"]:first-child {
+    border-radius: 5px 5px 0 0 !important;
+  }
+  [data-composer-utility-rail] button:not(:disabled,[aria-disabled="true"]) {
+    &[data-state="open"], &:hover, &:focus-visible {
+      --color-text-tertiary: var(--heige-text);
+      background-color: #47232b !important;
+    }
+    [data-clear-selector-icon] { color: var(--heige-secondary); }
+  }
+  /* On the home screen a second rounded surface covers the outer bezel. */
+  [data-composer-placement="home"] [data-composer-body][data-composer-layout] {
+    --composer-editor-placeholder-opacity: .8;
+    background: transparent !important;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
   /* Cut light strips are paint only; don't clip attachments or overlay buttons. */
   [data-thread-composer-backdrop]::before {
     content: "";
@@ -240,13 +266,20 @@
     border-color: #55bbc2 !important;
     box-shadow: inset 0 0 0 1px #519ba5, 0 12px 25px #06030766 !important;
   }
-  [data-composer-layout][class*="ComposerLayoutRoot"] button:not(.bg-composer-primary) { color: #ebd7da; }
+  [data-composer-layout][class*="ComposerLayoutRoot"] button:not(.bg-composer-primary,.bg-neutral-solid) { color: #ebd7da; }
   [data-composer-layout] button.bg-composer-primary {
     color: #092125 !important;
     background: var(--heige-secondary) !important;
   }
   [data-composer-layout] button.bg-composer-primary svg { color: #092125 !important; }
-  [data-composer-layout] button:not(:disabled,[aria-disabled="true"],.bg-composer-primary):hover {
+  /* Stop uses the neutral action variant and a currentColor glyph. */
+  [data-composer-layout] button.size-token-button-composer.bg-neutral-solid {
+    background: #60232c !important;
+    color: #fff3ef !important;
+    box-shadow: inset 0 0 0 1px var(--heige-accent);
+    &:not(:disabled,[aria-disabled="true"]):hover { background: #8a3039 !important; }
+  }
+  [data-composer-layout] button:not(:disabled,[aria-disabled="true"],.bg-composer-primary,.bg-neutral-solid):hover {
     background: #47232b !important;
     color: #fff3ef !important;
   }
