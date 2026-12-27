@@ -16,7 +16,7 @@ export const applyExpression = (css,runtime,sha,style='deep-dive') => `(()=>{
   const root=document.documentElement;
   const previousBase=root.dataset.heigeCodexSkin;
   if(previousBase&&previousBase!=='deep-dive-protocol')throw Error('Another skin is active. Remove it first, then apply Deep Dive Protocol.');
-  const nodes=[...document.querySelectorAll('.app-shell-left-panel button,:is([data-composer-dark],[data-composer-layout])[class*="ComposerLayoutRoot"] button')];
+  const nodes=[...document.querySelectorAll('.app-shell-left-panel button,[data-composer-utility-rail] button,[data-composer-surface-variant] button,:is([data-composer-dark],[data-composer-layout])[class*="ComposerLayoutRoot"] button')];
   if(!nodes.length)throw Error('Native controls not found; renderer compatibility check required.');
   const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const before=nodes.map(rect);
   let el=document.getElementById('deep-dive-community-addon');const prior=el?.textContent,priorState=window.__deepDiveCommunityAddon,priorQuota=window.__codexQuotaRAM;

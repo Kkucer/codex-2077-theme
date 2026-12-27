@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none" stroke="#35414c">
+  <title>Alloy — orbital mark</title>
+  <g transform="translate(240 240)">
+    <g opacity=".10">
+      <circle r="223" stroke-dasharray="1 7" stroke-width="7"/>
+      <circle r="215" stroke-width=".5"/>
+      <circle r="208" stroke-dasharray="237 12 45 33"/>
+      <circle r="191" stroke-dasharray="120 10 32 138" stroke-width="4"/>
+      <circle r="186" stroke-width=".45"/>
+      <circle r="157" stroke-dasharray="4 4" stroke-width=".65"/>
+      <path d="M-237 0h62m350 0h62M0-237v62m0 350v62M-12 0h24M0-12v24"/>
+    </g>
+    <path fill="#35414c" fill-opacity=".052" stroke="none" d="M-122 63L-21-94H8L-89 63ZM-68 63L25-83L119 63H83L25-27L-34 63ZM4 63L26 28L49 63Z"/>
+    <path opacity=".10" stroke-width=".65" d="M-119 80H104l16-16M-111 13l77-120h50M71-43l53 83"/>
+  </g>
+</svg>

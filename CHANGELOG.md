@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rebuild the macOS preset as Alloy with brushed silver navigation, a centered orbital watermark and graphite controls. Keep the `afterglow` CLI identifier and original launcher icon.
+- Check both local assets before injection, include the project rail in layout rollback, and preserve native code highlighting. Add a synthetic desktop preview and Chromium regression test.
 - Add the standalone Afterglow preset, reversible Chinese tool label separators and a macOS launcher with a local build script.
 - Add `--style=afterglow` to the theme CLI. Deep Dive remains the default. Status now reports the applied CSS checksum.
 

@@ -2,13 +2,15 @@
 
 English · [中文](README.md)
 
-An unofficial community theme for Codex / ChatGPT desktop. The Windows console defaults to Deep Dive. The macOS launcher uses a separate preset, **Afterglow**.
+An unofficial community theme for Codex / ChatGPT desktop. The Windows console defaults to Deep Dive. The macOS launcher uses a separate preset, **Alloy**.
 
-## Afterglow for macOS
+## Alloy for macOS
 
-![Afterglow with a cyan active thread and an orbital watermark in the right margin](docs/afterglow.png)
+![Alloy with brushed silver navigation, a centered orbital mark and a graphite message bubble](docs/afterglow.png)
 
-Preview rendered from synthetic data. Afterglow moves the watermark away from the reading column, highlights the current thread and composer focus in cyan, and gives file changes an opaque surface. It separates adjacent Chinese tool labels and restores them on removal.
+Preview rendered from a [synthetic conversation](Theme/tests/alloy.html). Alloy uses a cool white reading pane, brushed silver navigation and graphite message bubbles. A faint version of the original orbital mark sits in the center of the pane. Orange marks the selected thread, input focus and stop action. Code blocks keep their native syntax colors and diffs retain the green and red counts.
+
+The original red launcher icon and `afterglow` CLI identifier are unchanged. Replace the whole launcher when upgrading so both local assets are available offline. Removing the theme restores the original appearance.
 
 **Build locally** on macOS with Node.js 22+ at `/opt/homebrew/bin/node` or `/usr/local/bin/node`. Requires ChatGPT desktop with bundle ID `com.openai.codex`, tested on `26.1218.51550`. From the repository root:
 

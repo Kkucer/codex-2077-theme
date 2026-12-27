@@ -6,7 +6,7 @@ on run
     set resultCode to do shell script cmd
     if resultCode is "enabled" then
       activate
-      set choice to button returned of (display dialog "已启用 Afterglow · 余烬" buttons {"关闭主题", "打开 ChatGPT"} default button "打开 ChatGPT" with title "ChatGPT 2077")
+      set choice to button returned of (display dialog "已启用 Alloy · 银翼" buttons {"关闭主题", "打开 ChatGPT"} default button "打开 ChatGPT" with title "ChatGPT 2077")
       if choice is "关闭主题" then
         do shell script cmd & " remove"
       else

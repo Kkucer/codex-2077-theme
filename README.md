@@ -2,13 +2,15 @@
 
 [English](README.en.md) · 中文
 
-给 Codex / ChatGPT 桌面应用换上 2077 风格。Windows 控制台默认使用 Deep Dive，macOS 启动器使用独立主题 **Afterglow · 余烬**。这是非官方社区项目。
+给 Codex / ChatGPT 桌面应用换上 2077 风格。Windows 控制台默认使用 Deep Dive，macOS 启动器使用独立主题 **Alloy · 银翼**。这是非官方社区项目。
 
-## Afterglow · 余烬（macOS）
+## Alloy · 银翼（macOS）
 
-![余烬主题：青色选中态、右侧轨道水印、分行文件变更和红色输入框](docs/afterglow.png)
+![银翼主题：拉丝银侧栏、居中轨道水印、石墨色气泡与橙色输入焦点](docs/afterglow.png)
 
-上图由示例数据渲染。余烬把轨道水印移到阅读区右侧，用青色标记当前会话和输入焦点。文件变更使用不透明底色，中文工具摘要自动分隔。关闭主题时会恢复原来的显示。
+上图由[示例对话](Theme/tests/alloy.html)渲染。银翼采用冷白阅读区、拉丝银侧栏和石墨色提问气泡，原版轨道标志以浅灰水印居中显示。橙色标记当前会话、输入焦点和停止按钮。代码块沿用客户端的语法配色，文件变更保留红绿计数。纹理和水印随启动器打包，离线可用。
+
+银翼沿用原来的红色启动器图标和 `afterglow` 命令行标识。升级时请替换整个启动器，确保同时更新样式和本地资源。关闭主题时会恢复原来的显示。
 
 **本机构建**：需要 macOS、Node.js 22+（`/opt/homebrew/bin/node` 或 `/usr/local/bin/node`），以及应用标识为 `com.openai.codex` 的 ChatGPT 桌面版。已在 `26.1218.51550` 验证。在仓库根目录执行：
 

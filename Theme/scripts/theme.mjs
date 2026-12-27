@@ -13,11 +13,25 @@ const portArg=process.argv.slice(3).find(v=>v.startsWith('--port='));
 const port=Number(portArg?.slice(7)??9341);
 if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid port');
 const needsAssets=action==='apply'||action==='check';
-const css=needsAssets?await readFile(new URL(`../theme/${style}.css`,import.meta.url),'utf8'):'';
+async function asset(name) {
+  const file = new URL(`../theme/${name}`,import.meta.url);
+  const [bytes, expected] = await Promise.all([readFile(file),readFile(new URL(`${file.href}.sha256`),'utf8')]);
+  if (createHash('sha256').update(bytes).digest('hex') !== expected.trim()) {
+    throw Error(`Theme checksum mismatch: ${name}. Review edits and regenerate SHA-256 before applying.`);
+  }
+  return bytes;
+}
+let css=needsAssets?(await asset(`${style}.css`)).toString():'';
+if (needsAssets && style==='afterglow') {
+  for (const [name, type] of [['orbit.svg','image/svg+xml'],['brushed.png','image/png']]) {
+    const ref = `url("${name}")`;
+    if (!css.includes(ref)) throw Error(`Missing theme reference: ${name}`);
+    const bytes = await asset(name);
+    css = css.replaceAll(ref, `url("data:${type};base64,${bytes.toString('base64')}")`);
+  }
+}
 const runtime=needsAssets?await readFile(new URL('../runtime/quota-ram.js',import.meta.url),'utf8'):'';
 const sha=createHash('sha256').update(css).digest('hex');
-const expected=needsAssets?(await readFile(new URL(`../theme/${style}.css.sha256`,import.meta.url),'utf8')).trim():sha;
-if(sha!==expected)throw Error('Theme checksum mismatch; review edits and regenerate SHA-256 before applying.');
 if(needsAssets)new vm.Script(runtime);
 if(action==='check'){
   for(const text of [css,runtime])if(/sk-[a-zA-Z0-9]{15,}|gh[pousr]_[a-zA-Z0-9]{20,}|[CG]:\\(?:Users|gaoshuacodex)\\/i.test(text))throw Error('Potential private credential/path in distributable');
