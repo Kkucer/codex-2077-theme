@@ -2,21 +2,41 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {fileURLToPath, pathToFileURL} from 'node:url';
+import {pathToFileURL} from 'node:url';
 
 const read = name => readFileSync(new URL(`../theme/${name}`, import.meta.url));
 const css = read('afterglow.css').toString();
 
-test('Alloy checks and embeds both assets, and reports the installed CSS digest', () => {
+const digest = data => createHash('sha256').update(data).digest('hex');
+test('Alloy verifies the default bundle, optional wallpaper and partial installs', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'alloy-assets-'));
+  t.after(() => rmSync(dir, {recursive:true,force:true}));
+  for (const folder of ['scripts','runtime']) {
+    cpSync(new URL(`../${folder}`,import.meta.url),join(dir,folder),{recursive:true});
+  }
+  const theme = join(dir,'theme');
+  mkdirSync(theme);
+  for (const name of ['afterglow.css','brushed.png','orbit.svg','dock.css']) {
+    for (const suffix of ['', '.sha256']) writeFileSync(join(theme,name+suffix),read(name+suffix));
+  }
+  const check = () => JSON.parse(execFileSync(process.execPath,
+    [join(dir,'scripts/theme.mjs'),'check','--style=afterglow'],{stdio:['ignore','pipe','pipe']}));
   const bundled = css.replace('brushed.png', `data:image/png;base64,${read('brushed.png').toString('base64')}`)
     .replace('orbit.svg', `data:image/svg+xml;base64,${read('orbit.svg').toString('base64')}`);
   assert.doesNotMatch(bundled, /url\((?!"data:image\/)/);
-  const cli = fileURLToPath(new URL('../scripts/theme.mjs', import.meta.url));
-  const result = JSON.parse(execFileSync(process.execPath, [cli, 'check', '--style=afterglow']));
-  assert.equal(result.sha, createHash('sha256').update(bundled).digest('hex'));
+  assert.equal(check().sha, digest(bundled));
+  const sample = Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA','base64');
+  const wallpaper = join(theme,'dock.webp');
+  writeFileSync(wallpaper,sample);
+  assert.throws(check,/dock.webp.sha256/);
+  writeFileSync(wallpaper+'.sha256',digest(sample));
+  const overlay = read('dock.css').toString().replace('dock.webp',`data:image/webp;base64,${sample.toString('base64')}`);
+  assert.equal(check().sha,digest(`${bundled}\n${overlay}`));
+  writeFileSync(wallpaper,'changed');
+  assert.throws(check,/checksum mismatch: dock.webp/);
 });
 
 const chrome = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -63,6 +83,16 @@ test('Alloy keeps code, attachments, menu and composer states legible without mo
         style('[data-state=open]').backgroundColor !== style('button:disabled').backgroundColor;
       tests.menu = style('[role=menu]').backgroundColor !== style('[data-highlighted]').backgroundColor;
       tests.orbit = style('main').backgroundPositionX.startsWith('50%') && style('main').backgroundImage.includes('orbit.svg');
+      const overlay = document.createElement('style');
+      overlay.textContent = ${JSON.stringify(read('dock.css').toString().replace('url("dock.webp")','url("../theme/brushed.png")'))};
+      document.head.append(overlay);
+      tests.thread = style('main').backgroundImage.includes('brushed.png') &&
+        style('article').backgroundColor !== 'rgba(0, 0, 0, 0)' && native === JSON.stringify(rects());
+      document.querySelector('article').removeAttribute('data-thread-find-target');
+      tests.settings = style('main').backgroundImage === 'none';
+      document.querySelector('footer').dataset.composerPlacement = 'home';
+      tests.home = style('main').backgroundSize === 'cover' && style('main').backgroundImage.includes('brushed.png') &&
+        style('article').backgroundColor === 'rgba(0, 0, 0, 0)' && native === JSON.stringify(rects());
       document.querySelector('#result').textContent = JSON.stringify(tests);
     </script>`;
   const base = new URL('.',import.meta.url).href;

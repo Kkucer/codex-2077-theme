@@ -1,0 +1,92 @@
+/* Optional local wallpaper. Both the artwork and its digest stay off Git. */
+:root[data-heige-codex-skin="deep-dive-protocol"] {
+  --dock-image: url("dock.webp");
+  --alloy-paper: #edf3f7;
+  --alloy-white: #f8fbfd;
+  --alloy-steel: #c7d5de;
+  --alloy-tray: #dfe9f0;
+  --alloy-edge: #a6b9c6;
+  --alloy-ink: #142432;
+  --alloy-muted: #3b5262;
+  --alloy-copy: #263f51;
+  --alloy-graphite: #19374e;
+  --alloy-link: #085984;
+  --alloy-oxide: #095982;
+  --dock-ice: #92dbff;
+}
+
+@scope (:root[data-heige-codex-skin="deep-dive-protocol"]) {
+  ::selection { background: #a5ddff; color: #0c2332; }
+  /* Use the chat pane as the crop box. Leave settings and editors opaque. */
+  [data-app-shell-main-surface] { background: var(--alloy-paper) !important; }
+  [data-app-shell-main-surface]:has([data-composer-placement="home"]) {
+    background: var(--dock-image) 53% center / cover no-repeat var(--alloy-steel) !important;
+  }
+  [data-app-shell-main-surface]:has([data-thread-find-target="conversation"]) {
+    background: linear-gradient(#16324a26,#16324a26), var(--dock-image) 53% center / cover no-repeat var(--alloy-steel) !important;
+  }
+  [data-app-shell-main-titlebar] {
+    background: #e0eaf1;
+    box-shadow: 0 1px #26465e45, 10px 0 #e0eaf1;
+  }
+  /* Keep the greeting above the ship, inside the existing flexible region. */
+  [class~="group/home-composer-layout"] [class^="Greeting-"] {
+    align-items: center !important;
+    & .heading-xl {
+      color: white !important;
+      text-shadow: 0 1px 3px #07131f, 0 2px 12px #001421, 0 0 28px #001421;
+    }
+  }
+  /* Paint only behind the conversation. Never blur the scrolling DOM or
+     change the measurements used by the host's virtualized message list. */
+  [data-thread-find-target="conversation"] {
+    --dock-glass: rgb(242 248 252 / .85);
+    background-color: var(--dock-glass);
+    box-shadow: 0 0 0 16px var(--dock-glass), 0 8px 32px 16px #07162524;
+    border-radius: 2px;
+  }
+  [class^="footer-"]:has([data-thread-scroll-footer])::before,
+  [class^="footer-"]:has([data-thread-scroll-footer])::after {
+    max-width: var(--thread-content-max-width, 48rem);
+    margin-inline: auto;
+  }
+  .app-shell-left-panel {
+    --color-text-tertiary: #394f60;
+    background: var(--alloy-grain) 0 0 / 256px 160px repeat,
+      linear-gradient(117deg, #e8f0f4, #cad8e2 34%, #d8e4eb 63%, #a5bdcf) !important;
+  }
+  .app-shell-left-panel [class~="@container/navigation-header"] {
+    background: linear-gradient(#7d99ac 50%, #ffffffae 50%) left bottom / 100% 2px no-repeat;
+  }
+  .app-shell-left-panel [data-app-action-sidebar-thread-selected="true"] {
+    background: linear-gradient(105deg,#152a3b,#2c506a) !important;
+    box-shadow: inset 0 1px 1px #0213226b, 0 1px #fff;
+  }
+  [data-user-message-bubble] {
+    background: linear-gradient(108deg,#193142,#22465e) !important;
+    box-shadow: inset 0 0 0 1px #132d41, inset 0 2px #b4e2ff3b, 0 3px 9px #0b213024 !important;
+  }
+  [data-user-message-bubble] :is(a,[class*="Mention-"],[data-thread-reading-passage],.break-words.whitespace-pre-wrap.opacity-70) {
+    color: #bbecff !important;
+  }
+  [data-response-annotation-target] code:not([data-language],pre code,[data-code-block] code) {
+    color: #104568;
+    background-color: #d5e6f0;
+  }
+  [class~="group/turn-diff-header"], [data-composer-utility-rail] {
+    background: linear-gradient(#e9f2f8,#c7d9e5) !important;
+    box-shadow: inset 0 1px #ffffffab, inset 0 0 0 1px #90adbf;
+  }
+  [data-composer-surface-variant][data-composer-layout] {
+    background: linear-gradient(#f8fcff,#e5eff6) !important;
+    box-shadow: inset 0 0 0 1px #9ab4c7, inset 0 -3px #c8d9e5, 0 6px 22px #061c3059 !important;
+    &:focus-within {
+      box-shadow: inset 0 0 0 1.5px #3482ad, inset 0 -3px #cee5f4, 0 0 0 2px #a4dcff91, 0 6px 22px #061c3059 !important;
+    }
+  }
+  [data-composer-layout] button.bg-composer-primary:enabled:not([aria-disabled="true"]):hover { background: #275979 !important; }
+  [data-user-message-bubble] a:focus-visible, [data-app-action-sidebar-thread-selected="true"]:focus-visible { outline-color: var(--dock-ice) !important; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    [data-thread-find-target="conversation"] { --dock-glass: var(--alloy-paper); }
+  }
+}

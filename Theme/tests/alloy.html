@@ -22,7 +22,7 @@
   .sidebar-item { width: 100%; padding: 0 8px; height: 32px; display: flex; align-items: center; gap: 9px; }
   .section { color: var(--color-text-tertiary); font-weight: 500; margin: 22px 8px 4px; font-size: 13px; }
   main { position: relative; isolation: isolate; min-width: 0; border-radius: 12px 0 0 12px; border-left: 1px solid; display: flex; flex-direction: column; }
-  nav { padding: 13px 22px; font-weight: 550; }
+  nav { position: relative; z-index: 1; padding: 13px 22px; font-weight: 550; }
   article, footer { width: min(736px, 100% - 32px); margin-inline: auto; }
   article { padding: 35px 0 44px; font-size: 15px; }
   [data-user-message-bubble] { width: fit-content; max-width: 82%; margin: 0 0 32px auto; padding: 10px 16px; }
@@ -73,8 +73,8 @@
     <button class="sidebar-item" data-app-action-sidebar-thread-row>优化键盘操作</button>
   </aside>
   <main data-app-shell-main-surface="default">
-    <nav class="row">调整装配动画 <svg><use href="#down"/></svg><svg class="end"><use href="#panel"/></svg></nav>
-    <article>
+    <nav class="row" data-app-shell-main-titlebar>调整装配动画 <svg><use href="#down"/></svg><svg class="end"><use href="#panel"/></svg></nav>
+    <article data-thread-find-target="conversation">
       <div data-user-message-bubble>切换到分解图时保留当前视角，再加一个暂停快捷键。</div>
       <div data-response-annotation-target>
         <p>我会先检查相机的位置在哪一步被重置，然后把暂停操作接到现有的播放控件上。</p>

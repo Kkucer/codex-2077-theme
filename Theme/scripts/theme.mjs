@@ -1,5 +1,6 @@
 import {selectMain} from './main-target.mjs';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import {applyExpression,removeExpression} from './renderer.mjs';
@@ -23,7 +24,13 @@ async function asset(name) {
 }
 let css=needsAssets?(await asset(`${style}.css`)).toString():'';
 if (needsAssets && style==='afterglow') {
-  for (const [name, type] of [['orbit.svg','image/svg+xml'],['brushed.png','image/png']]) {
+  const assets = [['orbit.svg','image/svg+xml'],['brushed.png','image/png']];
+  // A private wallpaper and its digest travel with the local launcher only.
+  if (['dock.webp','dock.webp.sha256'].some(name => existsSync(new URL(`../theme/${name}`,import.meta.url)))) {
+    css += '\n' + (await asset('dock.css')).toString();
+    assets.push(['dock.webp','image/webp']);
+  }
+  for (const [name, type] of assets) {
     const ref = `url("${name}")`;
     if (!css.includes(ref)) throw Error(`Missing theme reference: ${name}`);
     const bytes = await asset(name);
