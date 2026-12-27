@@ -12,7 +12,9 @@
 
 银翼沿用原来的红色启动器图标和 `afterglow` 命令行标识。升级时请替换整个启动器，确保同时更新样式和本地资源。关闭主题时会恢复原来的显示。
 
-**可选：船坞配色和本地壁纸。** 在构建前，把自选的 WebP 横图放在 `Theme/theme/dock.webp`，执行 `shasum -a 256 Theme/theme/dock.webp | cut -d ' ' -f 1 > Theme/theme/dock.webp.sha256`。首页会铺满壁纸，对话区增加半透明浅色衬底。图片及其校验文件由 Git 忽略，但会打包进本地启动器。要恢复默认轨道水印，移走这两个文件后重新构建并替换启动器。
+**可选：紫色船坞和本地壁纸。** 侧栏、标题栏和聊天区共用一张背景。打开对话时，阅读区域的背景会稍微虚化，代码块、输入框和工具栏采用半透明靛紫色。建议选择主体略偏右、左侧较暗的横图。
+
+构建前，把自选的 WebP 横图放在 `Theme/theme/dock.webp`，执行 `shasum -a 256 Theme/theme/dock.webp | cut -d ' ' -f 1 > Theme/theme/dock.webp.sha256`。图片及其校验文件由 Git 忽略，但会打包进本地启动器。要恢复默认轨道水印，移走这两个文件后重新构建并替换启动器。
 
 **本机构建**：需要 macOS、Node.js 22+（`/opt/homebrew/bin/node` 或 `/usr/local/bin/node`），以及应用标识为 `com.openai.codex` 的 ChatGPT 桌面版。已在 `26.1218.51550` 验证。在仓库根目录执行：
 

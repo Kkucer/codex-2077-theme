@@ -12,7 +12,9 @@ Preview rendered from a [synthetic conversation](Theme/tests/alloy.html). Alloy 
 
 The original red launcher icon and `afterglow` CLI identifier are unchanged. Replace the whole launcher when upgrading so both local assets are available offline. Removing the theme restores the original appearance.
 
-**Optional dock palette and local wallpaper.** Before building, place a landscape WebP at `Theme/theme/dock.webp` and run `shasum -a 256 Theme/theme/dock.webp | cut -d ' ' -f 1 > Theme/theme/dock.webp.sha256`. The wallpaper fills new chats and sits behind a translucent reading surface in conversations. Git ignores both files; the local launcher includes them. To restore the orbital mark, move both files out of the theme directory, rebuild, and replace the launcher.
+**Optional violet dock palette and local wallpaper.** One image spans navigation, title bar and chat. The background softens behind conversations, with translucent indigo code blocks, composer and toolbars. A landscape image with a darker left side and a focal point just right of center works best.
+
+Before building, place your WebP at `Theme/theme/dock.webp` and run `shasum -a 256 Theme/theme/dock.webp | cut -d ' ' -f 1 > Theme/theme/dock.webp.sha256`. Git ignores both files; the local launcher includes them. To restore the orbital mark, move both files out of the theme directory, rebuild, and replace the launcher.
 
 **Build locally** on macOS with Node.js 22+ at `/opt/homebrew/bin/node` or `/usr/local/bin/node`. Requires ChatGPT desktop with bundle ID `com.openai.codex`, tested on `26.1218.51550`. From the repository root:
 

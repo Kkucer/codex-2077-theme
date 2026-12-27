@@ -86,13 +86,35 @@ test('Alloy keeps code, attachments, menu and composer states legible without mo
       const overlay = document.createElement('style');
       overlay.textContent = ${JSON.stringify(read('dock.css').toString().replace('url("dock.webp")','url("../theme/brushed.png")'))};
       document.head.append(overlay);
-      tests.thread = style('main').backgroundImage.includes('brushed.png') &&
-        style('article').backgroundColor !== 'rgba(0, 0, 0, 0)' && native === JSON.stringify(rects());
+      const workspace = document.querySelector('[data-app-shell-workspace]');
+      const backing = document.createElement('div');
+      backing.dataset.appShellSurfaceBacking = '';
+      backing.style.position = 'absolute';
+      workspace.append(backing);
+      const host = document.createElement('style');
+      host.textContent = '[data-app-shell-surface-backing]::before{content:"";background:white}';
+      document.head.append(host);
+      const transparent = 'rgba(0, 0, 0, 0)';
+      const wallpaper = () => getComputedStyle(workspace).backgroundImage.includes('brushed.png');
+      tests.thread = wallpaper() && style('main').backgroundImage.includes('linear-gradient') &&
+        style('article').backgroundColor === transparent && getComputedStyle(backing,'::before').backgroundColor === transparent &&
+        style('aside').backgroundColor === transparent && native === JSON.stringify(rects());
+      const code = document.createElement('div');
+      code.dataset.codeBlock = '';
+      code.dataset.theme = 'light';
+      code.style.position = 'absolute';
+      code.innerHTML = '<div class="ActionBar-test">Python</div><div data-code-block-source><code data-language="python"><span class="hljs-keyword">return</span> 1</code></div>';
+      document.querySelector('article').append(code);
+      tests.syntax = getComputedStyle(code).backgroundImage.includes('linear-gradient') &&
+        style('.hljs-keyword').color === 'rgb(214, 172, 255)' && style('.ActionBar-test').color === 'rgb(226, 220, 255)';
+      tests.voice = style('.bg-composer-primary').backgroundColor === 'rgb(209, 193, 255)' &&
+        style('.bg-composer-primary').color === 'rgb(32, 24, 60)';
+      code.remove();
       document.querySelector('article').removeAttribute('data-thread-find-target');
-      tests.settings = style('main').backgroundImage === 'none';
+      tests.settings = !wallpaper() && style('main').backgroundImage === 'none' && getComputedStyle(backing,'::before').backgroundColor === 'rgb(255, 255, 255)';
       document.querySelector('footer').dataset.composerPlacement = 'home';
-      tests.home = style('main').backgroundSize === 'cover' && style('main').backgroundImage.includes('brushed.png') &&
-        style('article').backgroundColor === 'rgba(0, 0, 0, 0)' && native === JSON.stringify(rects());
+      tests.home = wallpaper() && getComputedStyle(workspace).backgroundSize === 'cover' &&
+        style('main').backgroundColor === transparent && style('main').backgroundImage === 'none' && native === JSON.stringify(rects());
       document.querySelector('#result').textContent = JSON.stringify(tests);
     </script>`;
   const base = new URL('.',import.meta.url).href;

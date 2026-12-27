@@ -6,7 +6,7 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.6 -apple-system, BlinkMacSystemFont, sans-serif; }
-  #root { height: 100vh; display: grid; grid-template-columns: 264px 1fr; }
+  [data-app-shell-workspace] { height: 100vh; display: grid; grid-template-columns: 264px 1fr; }
   button { font: inherit; background: transparent; color: inherit; padding: 0; border: 0; }
   svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
   .row { display: flex; align-items: center; gap: 10px; }
@@ -43,7 +43,7 @@
   .actions { gap: 14px; font-size: 13px; color: var(--color-text-tertiary); }
   .actions button { height: 28px; width: 28px; border-radius: 50%; display: grid; place-content: center; }
   .actions svg { width: 18px; height: 18px; }
-  @media (max-width: 850px) { aside { display: none; } #root { grid-template-columns: 1fr; } }
+  @media (max-width: 850px) { aside { display: none; } [data-app-shell-workspace] { grid-template-columns: 1fr; } }
 </style>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -56,7 +56,7 @@
     <symbol id="dots" viewBox="0 0 20 20"><path d="M3 10h.1m6.9 0h.1m6.9 0h.1" stroke-width="2.7"/></symbol>
   </defs>
 </svg>
-<div id="root">
+<div id="root"><div data-app-shell-workspace>
   <aside class="app-shell-left-panel">
     <div class="controls row"><i></i><i></i><i></i><svg class="end"><use href="#panel"/></svg><svg><use href="#edit"/></svg></div>
     <header class="@container/navigation-header row"><button class="row">Codex <svg><use href="#down"/></svg></button><svg class="end" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></header>
@@ -98,6 +98,6 @@
       </div>
     </footer>
   </main>
-</div>
+</div></div>
 <script>document.querySelector('.ProseMirror').focus({preventScroll:true})</script>
 </html>
